@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kepler by MANEX Labs | One Workspace. Many Intelligences.</title>
+<meta name="description" content="Kepler is one workspace for chat, coding, projects, files and voice across free cloud providers, your own accounts and local models. Made by MANEX Labs.">
+<meta name="theme-color" content="#0d1117">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kepler">
+<meta property="og:title" content="Kepler by MANEX Labs">
+<meta property="og:description" content="One workspace. Many intelligences.">
+<meta property="og:image" content="kepler_logo.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="kepler_logo.png">
+<link rel="apple-touch-icon" href="kepler_logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Kepler","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"A workspace for chat, coding agent, projects, files and voice across many AI models, including free providers, your own accounts and local models.","url":"https://kepler-manexai.vercel.app/","image":"kepler_logo.png","author":{"@type":"Organization","name":"MANEX Labs","url":"https://manex-inc.github.io/website/"}}
+</script>
+<style>
+:root{
+  --bg:#0d1117;--bg2:#161b22;--bg3:#1c2330;--bg4:#090c11;
+  --line:#262c36;--line2:#363e4b;
+  --text:#e6edf3;--text2:#b1bac4;--mute:#8b949e;
+  --blue:#79b8ff;--blue2:#a5d6ff;--sun:#e8a54b;
+  --teal:#2dd4bf;--violet:#8b5cf6;--sky:#60a5fa;
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;
+  --sans:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  --ease:cubic-bezier(.2,.7,.1,1);
+  --wrap:min(1120px,88vw);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;color-scheme:dark}
+body{font:400 16px/1.6 var(--sans);overflow-x:hidden;background:var(--bg)}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:4px}
+section{scroll-margin-top:64px;position:relative}
+.wrap{width:var(--wrap);margin:0 auto;position:relative;z-index:1}
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.025em;line-height:1.08;font-variation-settings:"opsz" 96}
+.lede{font-size:clamp(1.02rem,1.25vw,1.12rem);color:var(--text2);max-width:50ch}
+
+/* logo */
+.logo{height:28px;width:auto;border-radius:6px}
+.logo-foot{height:26px;width:auto;border-radius:6px}
+
+/* progress and nav */
+.progress{position:fixed;top:0;left:0;height:2px;width:100%;background:linear-gradient(90deg,var(--teal),var(--blue),var(--violet));transform:scaleX(0);transform-origin:0 50%;z-index:60}
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;background:transparent;transition:background .4s,border-color .4s,backdrop-filter .4s;border-bottom:1px solid transparent}
+.nav.scrolled{background:rgba(13,17,23,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+.nav-in{height:64px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:21px;font-weight:500;letter-spacing:-.02em}
+.brand small{font:400 12px var(--sans);color:var(--mute);letter-spacing:0;padding-left:10px;border-left:1px solid var(--line)}
+.links{display:flex;gap:30px;font-size:14px;color:var(--text2)}
+.links a{transition:color .2s}
+.links a:hover{color:var(--text)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:46px;padding:0 22px;border-radius:10px;font-weight:600;font-size:15px;transition:background .25s,color .25s,transform .25s var(--ease),border-color .25s,box-shadow .25s}
+.btn-light{background:var(--text);color:var(--bg)}
+.btn-light:hover{background:var(--blue);color:var(--bg);transform:translateY(-1px)}
+.btn-line{border:1px solid var(--line2);background:rgba(13,17,23,.35);color:var(--text);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.btn-line:hover{border-color:var(--mute)}
+.btn-sm{height:38px;padding:0 15px;font-size:14px;border-radius:9px}
+.burger{display:none;width:40px;height:40px;position:relative}
+.burger span{position:absolute;left:11px;right:11px;height:1.5px;background:var(--text);transition:transform .4s var(--ease),opacity .2s}
+.burger span:nth-child(1){top:16px}.burger span:nth-child(2){top:23px}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(3.5px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){transform:translateY(-3.5px) rotate(-45deg)}
+/* compact mobile menu */
+.mnav{position:fixed;top:70px;right:4vw;z-index:49;width:min(248px,74vw);padding:6px;background:rgba(22,27,34,.96);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line2);border-radius:14px;box-shadow:0 20px 40px -18px rgba(0,0,0,.6);transform-origin:top right;transform:scale(.96) translateY(-4px);opacity:0;pointer-events:none;transition:transform .35s var(--ease),opacity .25s}
+.mnav.open{transform:none;opacity:1;pointer-events:auto}
+.mnav a:not(.btn){display:block;font:500 14.5px var(--sans);color:var(--text2);padding:9px 12px;border-radius:9px;transition:background .2s,color .2s}
+.mnav a:not(.btn):hover{background:var(--bg3);color:var(--text)}
+.mnav .btn{width:100%;height:40px;margin-top:6px;font-size:14px;border-radius:9px}
+
+/* hero with aurora */
+.hero{min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:120px 0 80px;overflow:hidden;isolation:isolate}
+.aurora{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;filter:blur(9px) saturate(125%);transform:translateZ(0)}
+.aurora::before{content:"";position:absolute;left:-10%;right:-10%;top:-30%;height:70%;background:radial-gradient(ellipse 55% 60% at 50% 0%,rgba(74,222,128,.13),transparent 75%);filter:blur(22px)}
+.aurora i{position:absolute;top:-22%;height:140%;width:30vw;mix-blend-mode:screen;transform-origin:50% 0;background:linear-gradient(180deg,rgba(var(--cc),0) 0%,rgba(var(--cc),.45) 14%,rgba(var(--cb),.5) 38%,rgba(var(--ca),.7) 64%,rgba(var(--ca),.42) 82%,rgba(var(--ca),0) 100%);-webkit-mask-image:repeating-linear-gradient(100deg,transparent 0%,rgba(0,0,0,.35) 7%,#000 13%,#000 17%,rgba(0,0,0,.35) 24%,transparent 34%);mask-image:repeating-linear-gradient(100deg,transparent 0%,rgba(0,0,0,.35) 7%,#000 13%,#000 17%,rgba(0,0,0,.35) 24%,transparent 34%);-webkit-mask-size:300% 100%;mask-size:300% 100%;will-change:transform,opacity;animation:sway var(--sway,24s) ease-in-out infinite alternate,ripple var(--ripple,13s) linear infinite,glow var(--glow,6s) ease-in-out infinite}
+.aurora i:nth-child(1){left:4vw;--ca:74,222,128;--cb:34,211,238;--cc:139,92,246;--sway:26s;--ripple:14s;--glow:7s}
+.aurora i:nth-child(2){left:26vw;width:24vw;--ca:34,211,238;--cb:74,222,128;--cc:34,211,238;--sway:31s;--ripple:11s;--glow:5s}
+.aurora i:nth-child(3){left:50vw;--ca:139,92,246;--cb:34,211,238;--cc:74,222,128;--sway:22s;--ripple:16s;--glow:8s}
+.aurora i:nth-child(4){left:72vw;width:26vw;--ca:74,222,128;--cb:139,92,246;--cc:34,211,238;--sway:29s;--ripple:12s;--glow:6.5s}
+@keyframes sway{from{transform:translate3d(0,0,0) skewX(-6deg)}to{transform:translate3d(5vw,-2vh,0) skewX(5deg) scaleX(1.12)}}
+@keyframes ripple{from{-webkit-mask-position:0% 0;mask-position:0% 0}to{-webkit-mask-position:100% 0;mask-position:100% 0}}
+@keyframes glow{0%,100%{opacity:.45}50%{opacity:1}}
+@media (max-width:760px){.aurora i:nth-child(4){display:none}}
+.hero-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:5vw;align-items:center}
+.hero h1{font-size:clamp(3rem,7vw,6.4rem);letter-spacing:-.035em;line-height:.98;text-shadow:0 2px 30px rgba(9,12,17,.35)}
+.line{display:block;overflow:hidden;padding-bottom:.06em}
+.line span{display:inline-block;transform:translateY(105%);animation:up 1.1s var(--ease) forwards;animation-delay:calc(.15s + var(--i)*.12s)}
+@keyframes up{to{transform:none}}
+.hero .lede{margin:28px 0 36px;color:#c3ccd6}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.hero-foot{margin-top:44px;display:flex;flex-wrap:wrap;gap:8px 22px;color:var(--mute)}
+.hero-foot span{font:400 13px var(--mono)}
+.stage{position:relative;height:520px}
+.orbit{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.orbit .track{fill:none;stroke:rgba(230,237,243,.16);stroke-width:1}
+.orbit .track.dash{stroke-dasharray:3 7}
+.orbit .node{fill:var(--bg);stroke:var(--mute);stroke-width:1}
+.orbit text{font:400 12px var(--mono);fill:var(--mute)}
+.window{position:absolute;left:50%;top:50%;width:min(470px,92%);transform:translate(-50%,-50%);background:rgba(22,27,34,.92);border:1px solid var(--line2);border-radius:14px;box-shadow:0 30px 60px -30px rgba(0,0,0,.7);overflow:hidden;opacity:0;animation:fadeIn 1s var(--ease) .5s forwards}
+@keyframes fadeIn{to{opacity:1}}
+.win-top{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--bg3)}
+.win-top b{font:600 13px var(--sans)}
+.routes{display:flex;gap:4px;font:400 12px var(--mono);color:var(--mute)}
+.routes i{font-style:normal;padding:4px 8px;border-radius:6px}
+.routes i.on{background:var(--text);color:var(--bg)}
+.win-body{padding:18px 18px 20px;min-height:270px;font-size:14px}
+.msg-u{margin-left:auto;max-width:82%;background:var(--bg3);border:1px solid var(--line);padding:9px 13px;border-radius:12px 12px 3px 12px;font-size:14px;min-height:38px;color:var(--text)}
+.msg-a{margin-top:14px;color:var(--text2);line-height:1.65;min-height:24px}
+.code{margin-top:12px;background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:12px 14px;font:400 12.5px/1.7 var(--mono);color:var(--text2);white-space:pre;opacity:0;transition:opacity .6s}
+.code.on{opacity:1}
+.caret::after{content:"";display:inline-block;width:7px;height:15px;background:var(--blue);margin-left:3px;vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* sections */
+.sec{padding:clamp(80px,11vw,150px) 0}
+.sec-head{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:5vw;align-items:end;margin-bottom:56px}
+.sec-head h2{font-size:clamp(2.3rem,4.6vw,4rem)}
+
+/* ecosystem */
+.routes-list{border-top:1px solid var(--line)}
+.route{display:grid;grid-template-columns:200px 1fr;gap:24px;padding:20px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.route b{font:600 15px var(--sans)}
+.route p{color:var(--text2);font-size:15px}
+.providers{margin-top:56px;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+.providers div{padding:18px 18px 18px 0;font:400 14px var(--mono);color:var(--text2);border-bottom:1px solid var(--line);transition:color .25s,padding .3s var(--ease)}
+.providers div:hover{color:var(--blue);padding-left:6px}
+.note{margin-top:22px;color:var(--mute);font-size:14px}
+
+/* features */
+.feat{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:5vw;padding:48px 0;border-top:1px solid var(--line);align-items:start}
+.feat:last-child{border-bottom:1px solid var(--line)}
+.feat h3{font-size:clamp(1.6rem,2.6vw,2.2rem);margin-bottom:14px}
+.feat p{color:var(--text2);max-width:46ch}
+.feat .fine{margin-top:14px;font:400 13px var(--mono);color:var(--mute)}
+.panel{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:20px 22px;font-size:14px}
+.patch{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font:400 13px var(--mono);color:var(--text2)}
+.patch:last-of-type{border-bottom:0}
+.patch svg{width:16px;height:16px;flex-shrink:0;stroke:var(--blue);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:20;stroke-dashoffset:20;transition:stroke-dashoffset .7s var(--ease)}
+.patch.on svg{stroke-dashoffset:0}
+.apply{margin-top:16px;font:500 13px var(--sans);color:var(--mute)}
+.files p.f{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);font:400 13px var(--mono);color:var(--text2)}
+.files p.f:last-child{border-bottom:0}
+.files em{font-style:normal;color:var(--mute)}
+.toggle-list{display:grid;gap:12px}
+.toggle-list div{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--text2)}
+.sw{width:34px;height:20px;border-radius:99px;background:var(--line2);position:relative;transition:background .3s}
+.sw::after{content:"";position:absolute;left:3px;top:3px;width:14px;height:14px;border-radius:50%;background:var(--text);transition:transform .3s var(--ease)}
+.sw.on{background:#2f4f73}
+.sw.on::after{transform:translateX(14px);background:var(--blue2)}
+.wave{display:flex;align-items:center;gap:3px;height:40px}
+.wave i{flex:1;max-width:4px;height:30%;background:var(--blue);border-radius:3px;opacity:.85}
+.wave.run i{animation:bar 1.3s ease-in-out infinite}
+.wave i:nth-child(3n){animation-delay:-.4s}.wave i:nth-child(4n){animation-delay:-.8s}
+@keyframes bar{50%{height:100%}}
+
+/* local band */
+.band{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.local{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:5vw;align-items:center}
+.local h2{font-size:clamp(2.3rem,4.4vw,3.8rem)}
+.local .lede{margin-top:24px}
+.local .lede + .lede{margin-top:14px}
+.local .chips{margin-top:28px;display:flex;flex-wrap:wrap;gap:8px 18px;font:400 13px var(--mono);color:var(--mute)}
+.term{background:var(--bg);border:1px solid var(--line2);border-radius:12px;padding:22px 24px;min-height:300px;font:400 13.5px/1.9 var(--mono);color:#c9d1d9}
+.term .ln{opacity:0;transition:opacity .35s}
+.term .ln.on{opacity:1}
+.term .p{color:var(--blue)}
+.term .ok{color:#7ee2a8}
+.term .dim{color:var(--mute)}
+.term .caret::after{background:var(--blue);width:8px;height:15px}
+
+/* why */
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
+.pillar{padding:40px 36px 0 0;margin-right:36px;border-right:1px solid var(--line)}
+.pillar:last-child{border-right:0;margin-right:0;padding-right:0}
+.pillar:not(:first-child){padding-left:0}
+.pillar h3{font-size:clamp(1.9rem,3vw,2.5rem);margin-bottom:18px}
+.pillar p{color:var(--text2);font-size:15.5px}
+.pillar ul{list-style:none;margin-top:22px;display:grid;gap:10px;font:400 13px var(--mono);color:var(--mute)}
+.pillar li{padding-top:10px;border-top:1px solid var(--line)}
+
+/* team */
+.team{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.member{position:relative;overflow:hidden;padding:30px 28px 32px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(170deg,rgba(28,35,48,.7),rgba(13,17,23,.9));transition:border-color .4s,transform .4s var(--ease)}
+.member::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 80% at 0% 0%,rgba(74,222,128,.09),transparent 55%),radial-gradient(90% 70% at 100% 100%,rgba(139,92,246,.10),transparent 60%);opacity:.9;transition:opacity .5s}
+.member:hover{border-color:var(--line2);transform:translateY(-3px)}
+.member:hover::before{opacity:1}
+.member > *{position:relative}
+.role{font:500 11.5px var(--mono);letter-spacing:.06em;color:var(--blue);text-transform:uppercase;margin-bottom:10px}
+.member h3{font-size:clamp(1.45rem,2.2vw,1.8rem);line-height:1.15;overflow-wrap:anywhere}
+.aka{margin-top:8px;font-size:13px;color:var(--mute)}
+
+/* closing */
+.close{padding:clamp(90px,12vw,160px) 0;overflow:hidden;isolation:isolate}
+.close .aurora{opacity:.5}
+.close h2{font-size:clamp(2.8rem,6.6vw,6rem);max-width:13ch;letter-spacing:-.035em;line-height:1}
+.close .lede{margin:28px 0 36px}
+
+/* footer */
+footer{padding:70px 0 36px;background:var(--bg4);border-top:1px solid var(--line);color:var(--mute)}
+.foot{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px}
+.foot .brand{color:var(--text)}
+.foot p{margin-top:14px;max-width:34ch;font-size:14px}
+.foot h4{font:600 13px var(--sans);color:var(--text);margin-bottom:14px}
+.foot ul{list-style:none;display:grid;gap:9px;font-size:14px}
+.foot a:hover{color:var(--blue)}
+.legal{margin-top:60px;padding-top:24px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px 24px;font-size:12.5px}
+.legal-links{display:flex;gap:20px}
+.legal-links a{color:var(--text2);transition:color .2s}
+.legal-links a:hover{color:var(--blue)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(16px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.rv.in{opacity:1;transform:none}
+
+/* ===== Legal pages (Terms, Privacy), scoped under .lp ===== */
+.lp{font:400 15.5px/1.7 var(--sans);background:var(--bg);color:var(--text);min-height:100vh}
+.lp a{color:var(--blue);text-decoration:none;border-bottom:1px solid rgba(121,184,255,.35)}
+.lp a:hover{border-bottom-color:var(--blue)}
+.lp .ltop{border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;background:rgba(13,17,23,.85);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.lp .ltop-in{width:min(760px,90vw);margin:0 auto;height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.lp .lbrand{display:flex;align-items:center;gap:10px;font:500 19px var(--serif);color:var(--text);border:0;letter-spacing:-.02em}
+.lp .lbrand img{width:24px;height:24px;border-radius:6px}
+.lp .lback{font:500 14px var(--sans);color:var(--text2);border:0}
+.lp .lback:hover{color:var(--text)}
+.lp .lmain{width:min(760px,90vw);margin:0 auto;padding:64px 0 80px}
+.lp .doc-head{padding-bottom:28px;margin-bottom:12px;border-bottom:1px solid var(--line)}
+.lp h1{font:400 clamp(2.2rem,5vw,3.2rem)/1.08 var(--serif);letter-spacing:-.03em;margin-bottom:18px;font-variation-settings:"opsz" 96;color:var(--text)}
+.lp .meta{font:400 13px var(--sans);color:var(--mute)}
+.lp .meta span{margin-right:18px}
+.lp h2{font:500 1.45rem/1.25 var(--serif);letter-spacing:-.015em;margin:44px 0 14px;color:var(--text)}
+.lp h3{font:600 1rem/1.4 var(--sans);margin:24px 0 8px;color:var(--text)}
+.lp p{color:var(--text2);margin-bottom:14px}
+.lp strong{color:var(--text);font-weight:600}
+.lp ul{list-style:none;margin:0 0 16px;display:grid;gap:8px;padding-left:0}
+.lp li{position:relative;padding-left:20px;color:var(--text2)}
+.lp li::before{content:"";position:absolute;left:2px;top:.72em;width:5px;height:5px;border-radius:50%;background:var(--blue);opacity:.7}
+.lp .note{margin-top:40px;padding-top:24px;border-top:1px solid var(--line);color:var(--mute);font-size:14px;font-style:italic}
+.lp .lfoot{border-top:1px solid var(--line);background:var(--bg4);padding:36px 0 40px;color:var(--mute)}
+.lp .foot-in{width:min(760px,90vw);margin:0 auto;display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px 24px;align-items:center;font-size:13px;color:var(--mute)}
+.lp .foot-links{display:flex;gap:20px}
+.lp .foot-links a{color:var(--text2);border:0}
+.lp .foot-links a:hover{color:var(--blue)}
+@media (max-width:520px){.lp .meta span{display:block;margin:0 0 4px}}
+
+/* responsive */
+@media (max-width:1000px){
+  .links{display:none}
+  .burger{display:block}
+  .nav .btn.desk{display:none}
+  .hero-grid,.sec-head,.feat,.local{grid-template-columns:1fr}
+  .sec-head{gap:20px}
+  .stage{height:430px;margin-top:20px}
+  .providers{grid-template-columns:repeat(2,1fr)}
+  .pillars{grid-template-columns:1fr}
+  .pillar,.pillar:not(:first-child){padding:32px 0;margin:0;border-right:0;border-bottom:1px solid var(--line)}
+  .pillar:last-child{border-bottom:0}
+  .team{grid-template-columns:1fr 1fr}
+  .member:last-child{grid-column:1/-1;max-width:50%}
+}
+@media (max-width:640px){
+  .hero{padding-top:110px}
+  .stage{height:360px}
+  .orbit text{font-size:10px}
+  .window{width:94%}
+  .route{grid-template-columns:1fr;gap:6px}
+  .foot{grid-template-columns:1fr 1fr}
+  .foot>div:first-child{grid-column:1/-1}
+  .cta-row .btn{width:100%}
+  .feat{padding:36px 0}
+  .brand small{display:none}
+  .team{grid-template-columns:1fr}
+  .member:last-child{max-width:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .line span,.window{opacity:1;transform:none}
+  .rv{opacity:1;transform:none}
+  .code{opacity:1}
+  .caret::after{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ LANDING PAGE ============ -->
+<div id="landing">
+
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a href="#top" class="brand" aria-label="Kepler home">
+      <img class="logo" src="kepler_logo.png" alt="Kepler logo" width="28" height="28">
+      Kepler<small>by MANEX Labs</small>
+    </a>
+    <nav class="links" aria-label="Primary">
+      <a href="#ecosystem">Models</a>
+      <a href="#features">Features</a>
+      <a href="#local">Local AI</a>
+      <a href="#why">Why Kepler</a>
+      <a href="#team">Team</a>
+    </nav>
+    <div style="display:flex;align-items:center;gap:10px">
+      <a class="btn btn-light btn-sm desk" href="https://kepler-manexai.vercel.app/" target="_blank" rel="noopener">Open Kepler</a>
+      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<nav class="mnav" id="mnav" aria-label="Mobile">
+  <a href="#ecosystem">Models</a>
+  <a href="#features">Features</a>
+  <a href="#local">Local AI</a>
+  <a href="#why">Why Kepler</a>
+  <a href="#team">Team</a>
+  <a class="btn btn-light" href="https://kepler-manexai.vercel.app/" target="_blank" rel="noopener">Open Kepler</a>
+</nav>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="wrap hero-grid">
+    <div>
+      <h1 aria-label="One Workspace. Many Intelligences.">
+        <span class="line"><span style="--i:0">One Workspace.</span></span>
+        <span class="line"><span style="--i:1">Many Intelligences.</span></span>
+      </h1>
+      <p class="lede rv" style="transition-delay:.7s">Kepler brings models from free gateways, your own provider accounts and your own computer into one workspace. Choose a model for each message, or let Auto choose.</p>
+      <div class="cta-row rv" style="transition-delay:.85s">
+        <a class="btn btn-light" href="https://kepler-manexai.vercel.app/" target="_blank" rel="noopener">Open Kepler</a>
+        <a class="btn btn-line" href="#features">See what it does</a>
+      </div>
+      <div class="hero-foot rv" style="transition-delay:1s"><span>chat</span><span>coding agent</span><span>projects</span><span>files</span><span>voice</span><span>local models</span></div>
+    </div>
+
+    <div class="stage" aria-hidden="true">
+      <svg class="orbit" viewBox="0 0 520 520" preserveAspectRatio="xMidYMid meet">
+        <ellipse class="track" cx="260" cy="260" rx="250" ry="120" transform="rotate(-14 260 260)"/>
+        <ellipse class="track dash" cx="260" cy="260" rx="210" ry="96" transform="rotate(-14 260 260)"/>
+        <circle r="5.5" fill="#e8a54b">
+          <animateMotion dur="22s" repeatCount="indefinite" path="M 10 260 a 250 120 0 1 0 500 0 a 250 120 0 1 0 -500 0"/>
+        </circle>
+        <circle class="node" cx="98" cy="186" r="4"/><text x="110" y="189">Ollama</text>
+        <circle class="node" cx="402" cy="340" r="4"/><text x="326" y="362">OpenRouter</text>
+        <circle class="node" cx="330" cy="142" r="4"/><text x="342" y="136">Anthropic</text>
+        <circle class="node" cx="172" cy="362" r="4"/><text x="72" y="390">LM Studio</text>
+      </svg>
+      <div class="window">
+        <div class="win-top">
+          <b>Kepler</b>
+          <div class="routes"><i class="on">Auto</i><i>Coding</i><i>Research</i></div>
+        </div>
+        <div class="win-body">
+          <div class="msg-u" id="demoUser"></div>
+          <div class="msg-a" id="demoReply"></div>
+          <div class="code" id="demoCode">function total(items = []) {
+  if (!items.length) return 0;
+  return items.reduce((sum, i) => sum + i.price, 0);
+}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ECOSYSTEM -->
+<section class="sec" id="ecosystem">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="rv"><h2>Models from every direction.</h2></div>
+      <div class="rv"><p class="lede">Free gateways, your own keys and local servers all reach the same conversation. Kepler routes each message to a provider suited to it, and if one fails or is busy, the next one takes over.</p></div>
+    </div>
+    <div class="routes-list">
+      <div class="route rv"><b>Auto</b><p>Picks a provider for each message, based on what the message asks for.</p></div>
+      <div class="route rv"><b>General</b><p>Everyday questions, writing and quick answers.</p></div>
+      <div class="route rv"><b>Coding</b><p>Code help. In code mode, Kilo Code is tried first.</p></div>
+      <div class="route rv"><b>Reasoning</b><p>Harder problems, where the model should think before it answers.</p></div>
+      <div class="route rv"><b>Research</b><p>Questions that need current sources, with links back to them.</p></div>
+    </div>
+    <div class="providers rv">
+      <div>OpenRouter</div><div>Groq</div><div>Anthropic</div><div>Cloudflare AI</div>
+      <div>Puter</div><div>OVHcloud</div><div>Requesty</div><div>Pollinations</div>
+      <div>AI Horde</div><div>LLMFaucet</div><div>GrexLabs</div><div>Kilo</div>
+    </div>
+    <p class="note rv">Free tiers, limits and availability are set by each provider and can change at any time.</p>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="sec" id="features" style="padding-top:0">
+  <div class="wrap">
+    <div class="feat rv">
+      <div>
+        <h3>Chat with sources</h3>
+        <p>Kepler searches the web when a question needs current or factual answers. It reads the best matching pages and cites them, so you can check where a claim came from.</p>
+        <p class="fine">web search · citations · read aloud</p>
+      </div>
+      <div class="panel" aria-hidden="true">
+        <div class="toggle-list">
+          <div>Search the web automatically <span class="sw on"></span></div>
+          <div>Read replies aloud <span class="sw"></span></div>
+          <div>Code mode <span class="sw"></span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="feat rv">
+      <div>
+        <h3>A coding agent that asks first</h3>
+        <p>Kepler Agent works in a project folder and shows its plan and progress. Changes come back as patches. Nothing is written to your files until you click Apply edits.</p>
+        <p class="fine">plan · changes · terminal · report</p>
+      </div>
+      <div class="panel" id="patchPanel" aria-hidden="true">
+        <div class="patch"><span>src/cart.js</span><span>+6 −2</span><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></div>
+        <div class="patch"><span>tests/cart.test.js</span><span>+12</span><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></div>
+        <div class="patch"><span>src/format.js</span><span>review</span><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></div>
+        <p class="apply">Apply edits</p>
+      </div>
+    </div>
+
+    <div class="feat rv">
+      <div>
+        <h3>Projects that keep their rules</h3>
+        <p>Group related chats into a project, give it its own instructions, and connect a folder if you want Kepler to work with its files. Each project stays separate from the rest of your chats.</p>
+        <p class="fine">instructions · folder · chats</p>
+      </div>
+      <div class="panel" aria-hidden="true">
+        <div class="files">
+          <p class="f"><span>Thesis</span><em>chats in project</em></p>
+          <p class="f"><span>Client site</span><em>chats in project</em></p>
+          <p class="f"><span>Roblox game</span><em>chats in project</em></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="feat rv">
+      <div>
+        <h3>Files, kept with the conversation</h3>
+        <p>Drop files into a chat to attach them. Every file Kepler writes stays in the chat's file list, and any conversation can be exported as Markdown, JSON or a standalone web page.</p>
+        <p class="fine">attach · export .md · export .json · export .html</p>
+      </div>
+      <div class="panel" aria-hidden="true">
+        <div class="files">
+          <p class="f"><span>brief.md</span><em>attached</em></p>
+          <p class="f"><span>q3-notes.txt</span><em>attached</em></p>
+          <p class="f"><span>export.html</span><em>ready</em></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="feat rv">
+      <div>
+        <h3>Voice, when you want it</h3>
+        <p>Have replies read aloud in a voice you choose, or open a voice conversation. You can interrupt Kepler by talking. Headphones are recommended, so it does not hear its own voice.</p>
+        <p class="fine">read aloud · voice conversation · compact bar</p>
+      </div>
+      <div class="panel" aria-hidden="true">
+        <div class="wave" id="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+    </div>
+
+    <div class="feat rv">
+      <div>
+        <h3>Personal, without the noise</h3>
+        <p>Set your name, what you do and how you want answers written. Kepler keeps short memories that apply to every chat, and skills for tasks you repeat. You choose the theme, text size and reading width.</p>
+        <p class="fine">instructions · memory · skills · themes</p>
+      </div>
+      <div class="panel" aria-hidden="true">
+        <div class="toggle-list">
+          <div>Custom instructions <span class="sw on"></span></div>
+          <div>Memory <span class="sw on"></span></div>
+          <div>Skills <span class="sw"></span></div>
+          <div>Dark mode <span class="sw on"></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCAL AI -->
+<section class="sec band" id="local">
+  <div class="wrap local">
+    <div class="rv">
+      <h2>Your own models, on your own machine.</h2>
+      <p class="lede">Kepler detects local model servers running on your computer, including Ollama, LM Studio, Jan, vLLM and any OpenAI-compatible server. Download a model in your local app, and it becomes available in Kepler's model list.</p>
+      <p class="lede">Local models run on your computer, so the conversation with them does not leave it. Browsers with a graphics card can also run small Qwen models directly in Chrome or Edge. They keep working offline after the first download.</p>
+      <div class="chips"><span>Ollama</span><span>LM Studio</span><span>Jan</span><span>vLLM</span><span>MLC WebLLM</span></div>
+    </div>
+    <div class="term rv" id="term" role="img" aria-label="Example: downloading a model with Ollama and selecting it in Kepler">
+      <div class="ln" data-t="$ ollama pull llama3.2"><span class="p"></span></div>
+      <div class="ln ok">✓ llama3.2 downloaded to this computer</div>
+      <div class="ln dim">Kepler → Settings → Local models → select llama3.2</div>
+      <div class="ln ok">✓ Local server found. The model is ready to chat.</div>
+      <div class="ln dim"><span class="caret"></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="sec" id="why">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="rv"><h2>Freedom, flexibility and control.</h2></div>
+      <div class="rv"><p class="lede">Kepler is built so you decide where your models come from, what they see, and what changes on your machine.</p></div>
+    </div>
+    <div class="pillars">
+      <article class="pillar rv">
+        <h3>Freedom</h3>
+        <p>Start with free providers and no account. When you want more, add your own keys. They are stored in your browser and sent only to the provider they belong to.</p>
+        <ul><li>No account needed for basic use</li><li>Your keys, your billing</li></ul>
+      </article>
+      <article class="pillar rv">
+        <h3>Flexibility</h3>
+        <p>Switch models for each message, or let Auto route it. Use a local model when the work should stay on your computer, and a cloud model when you need a larger one.</p>
+        <ul><li>Auto, General, Coding, Reasoning, Research</li><li>Fallback when a provider is busy</li></ul>
+      </article>
+      <article class="pillar rv">
+        <h3>Control</h3>
+        <p>Review every code change before it is applied. Chats stay in your browser unless you sign in to sync them, and you can export or delete them whenever you like.</p>
+        <ul><li>Patches apply only when you approve</li><li>Export as .md, .json or .html</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="sec" id="team" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="rv"><h2>The people behind Kepler.</h2></div>
+      <div class="rv"><p class="lede">Kepler is built by MANEX Labs. Here is who leads the company and who advises it.</p></div>
+    </div>
+    <div class="team">
+      <article class="member rv">
+        <div class="role">Chief Executive Officer</div>
+        <h3>Mountain_Dragon50051</h3>
+      </article>
+      <article class="member rv" style="transition-delay:.1s">
+        <div class="role">Chief Operating Officer</div>
+        <h3>MagmaFox</h3>
+        <p class="aka">a.k.a. Akshaj Kulkarni</p>
+      </article>
+      <article class="member rv" style="transition-delay:.2s">
+        <div class="role">Advisor</div>
+        <h3>DiamondLynx</h3>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- CLOSING -->
+<section class="close band" id="start">
+  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="wrap rv">
+    <h2>Bring your models into one workspace.</h2>
+    <p class="lede">Open Kepler in your browser and start with a free model, or connect your own.</p>
+    <a class="btn btn-light" href="https://kepler-manexai.vercel.app/" target="_blank" rel="noopener">Open Kepler</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a href="#top" class="brand">
+          <img class="logo-foot" src="kepler_logo.png" alt="Kepler logo" width="26" height="26">
+          Kepler
+        </a>
+        <p>Kepler is made by MANEX Labs.</p>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <ul>
+          <li><a href="#ecosystem">Models</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#local">Local AI</a></li>
+          <li><a href="#why">Why Kepler</a></li>
+          <li><a href="#team">Team</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Links</h4>
+        <ul>
+          <li><a href="https://kepler-manexai.vercel.app/" target="_blank" rel="noopener">Open Kepler</a></li>
+          <li><a href="https://manex-inc.github.io/website/" target="_blank" rel="noopener">MANEX Labs</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal">
+      <span>© MANEX Labs 2026. All Rights Reserved.</span>
+      <nav class="legal-links" aria-label="Legal">
+        <a href="#privacy">Privacy Policy</a>
+        <a href="#terms">Terms of Use</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+</div>
+
+<!-- ============ TERMS OF USE ============ -->
+<div class="lp" id="terms" hidden>
+  <header class="ltop">
+    <div class="ltop-in">
+      <a class="lbrand" href="#top"><img src="kepler_logo.png" alt="Kepler logo" width="24" height="24">Kepler</a>
+      <a class="lback" href="#top">Back to Kepler</a>
+    </div>
+  </header>
+
+  <div class="lmain">
+    <div class="doc-head">
+      <h1>Terms of Use</h1>
+      <div class="meta"><span>Effective Date: December 28, 2026</span><span>Last Updated: December 28, 2026</span></div>
+    </div>
+
+    <p>Welcome to Kepler.</p>
+    <p>These Terms of Use ("Terms") govern your access to and use of Kepler, including its website, applications, AI-powered features, and related services (collectively, the "Service").</p>
+    <p>By accessing or using Kepler, you agree to these Terms. If you do not agree, you should discontinue using the Service.</p>
+
+    <h2>1. About Kepler</h2>
+    <p>Kepler is an AI-powered technology platform designed to assist users with tasks involving artificial intelligence, programming, science, research, productivity, and other supported activities.</p>
+    <p>The Service may include:</p>
+    <ul>
+      <li>AI-powered conversations and assistance.</li>
+      <li>Multiple AI models and providers.</li>
+      <li>Programming and coding assistance.</li>
+      <li>File and document processing.</li>
+      <li>Interactive tools and other experimental features.</li>
+      <li>Additional functionality introduced through future updates.</li>
+    </ul>
+    <p>Features may change, be modified, or be discontinued as Kepler develops.</p>
+
+    <h2>2. Eligibility</h2>
+    <p>You must be legally permitted to use the Service under the laws applicable to you.</p>
+    <p>If you are under the age of 18, you may use Kepler only where permitted by applicable law and with the consent or involvement of a parent or legal guardian where required.</p>
+    <p>We reserve the right to restrict access where necessary to comply with applicable laws or platform requirements.</p>
+
+    <h2>3. User Accounts</h2>
+    <p>Certain features may require an account.</p>
+    <p>When creating or using an account, you agree to:</p>
+    <ul>
+      <li>Provide accurate information where requested.</li>
+      <li>Keep your authentication credentials secure.</li>
+      <li>Avoid sharing access to your account in an unauthorized manner.</li>
+      <li>Notify us if you believe your account has been compromised.</li>
+      <li>Take responsibility for activities performed through your account, subject to applicable law.</li>
+    </ul>
+    <p>We reserve the right to restrict or suspend accounts involved in abuse, fraud, security violations, or breaches of these Terms.</p>
+
+    <h2>4. Acceptable Use</h2>
+    <p>You agree to use Kepler responsibly and lawfully.</p>
+    <p>You must not use the Service to:</p>
+    <ul>
+      <li>Violate applicable laws or regulations.</li>
+      <li>Infringe copyrights, trademarks, or other intellectual property rights.</li>
+      <li>Distribute malware or malicious software.</li>
+      <li>Attempt unauthorized access to systems, accounts, or infrastructure.</li>
+      <li>Interfere with the security, stability, or availability of Kepler.</li>
+      <li>Exploit vulnerabilities or bypass security restrictions.</li>
+      <li>Generate or distribute unlawful, fraudulent, or harmful content.</li>
+      <li>Harass, threaten, or abuse other individuals.</li>
+      <li>Abuse the Service through automated requests, scraping, or excessive usage intended to disrupt its operation.</li>
+      <li>Misrepresent AI-generated content as verified professional advice.</li>
+    </ul>
+    <p>We may investigate suspected violations and take appropriate action where necessary.</p>
+
+    <h2>5. AI-Generated Content and Limitations</h2>
+    <p>Kepler provides access to artificial intelligence models and services.</p>
+    <p>AI-generated responses are produced automatically and may contain inaccurate, incomplete, misleading, outdated, or inappropriate information.</p>
+    <p>You acknowledge that:</p>
+    <ul>
+      <li>AI-generated content is not guaranteed to be accurate.</li>
+      <li>AI-generated code may contain errors or security vulnerabilities.</li>
+      <li>AI responses should not be treated as a substitute for professional legal, medical, financial, or other expert advice.</li>
+      <li>Different models may produce different responses to identical prompts.</li>
+      <li>AI services may occasionally be unavailable, delayed, or discontinued.</li>
+      <li>You are responsible for independently verifying important information before relying on it.</li>
+    </ul>
+    <p>Kepler does not guarantee that generated content will meet your specific requirements.</p>
+
+    <h2>6. User Content and Ownership</h2>
+    <p>You retain ownership of the content you submit to Kepler, subject to any rights held by third parties.</p>
+    <p>This may include:</p>
+    <ul>
+      <li>Prompts and messages.</li>
+      <li>Uploaded files and documents.</li>
+      <li>Code and other materials.</li>
+      <li>Other content submitted through the Service.</li>
+    </ul>
+    <p>By submitting content, you grant Kepler a limited, non-exclusive permission to process, transmit, store, and use that content as reasonably necessary to operate the Service and provide its requested functionality.</p>
+    <p>This permission does not transfer ownership of your content to Kepler.</p>
+    <p>You represent that you have the necessary rights and permissions to submit the content you provide.</p>
+
+    <h2>7. AI Outputs</h2>
+    <p>Subject to applicable law and third-party rights, you may use AI-generated outputs for lawful personal or commercial purposes.</p>
+    <p>However:</p>
+    <ul>
+      <li>Similar or identical outputs may be generated for other users.</li>
+      <li>Outputs may contain material that is inaccurate or subject to third-party rights.</li>
+      <li>Kepler does not guarantee exclusive ownership or copyright protection over AI-generated material.</li>
+      <li>You are responsible for reviewing outputs before publishing, distributing, or using them.</li>
+    </ul>
+
+    <h2>8. Third-Party Services</h2>
+    <p>Kepler relies on third-party services and infrastructure to provide certain features.</p>
+    <p>These may include:</p>
+    <ul>
+      <li>Vercel for application hosting and backend infrastructure.</li>
+      <li>Neon for database services.</li>
+      <li>OpenRouter and other AI providers for model access and processing.</li>
+      <li>Additional infrastructure and integration providers.</li>
+    </ul>
+    <p>Your use of third-party services through Kepler may also be subject to their respective terms, privacy policies, and operational restrictions.</p>
+    <p>Kepler is not responsible for independent third-party outages, changes, restrictions, or policies beyond its reasonable control.</p>
+
+    <h2>9. Service Availability</h2>
+    <p>We aim to provide a reliable and accessible service.</p>
+    <p>However, Kepler may occasionally experience:</p>
+    <ul>
+      <li>Maintenance periods.</li>
+      <li>Technical failures.</li>
+      <li>Provider outages.</li>
+      <li>Performance degradation.</li>
+      <li>Temporary service interruptions.</li>
+      <li>Feature changes or discontinuation.</li>
+    </ul>
+    <p>We do not guarantee uninterrupted availability or that every feature will always function without errors.</p>
+    <p>We reserve the right to modify, suspend, or discontinue any part of the Service where reasonably necessary.</p>
+
+    <h2>10. Intellectual Property</h2>
+    <p>Kepler's original branding, logos, interface elements, software, design, and other proprietary materials are owned by or licensed to the Service operator, unless otherwise stated.</p>
+    <p>You may not:</p>
+    <ul>
+      <li>Copy or redistribute proprietary parts of Kepler without authorization.</li>
+      <li>Reverse engineer or attempt to extract protected source code, except where permitted by applicable law.</li>
+      <li>Misuse Kepler's branding or represent yourself as its operator.</li>
+      <li>Remove proprietary notices or legal identifiers.</li>
+    </ul>
+    <p>Nothing in these Terms transfers ownership of Kepler's intellectual property to you.</p>
+
+    <h2>11. Account Suspension and Termination</h2>
+    <p>You may stop using Kepler at any time.</p>
+    <p>We may suspend, restrict, or terminate access where:</p>
+    <ul>
+      <li>These Terms are violated.</li>
+      <li>The Service is used unlawfully or abusively.</li>
+      <li>Security or operational risks are identified.</li>
+      <li>Suspension is required by law.</li>
+      <li>Continued access presents a material risk to Kepler or its users.</li>
+    </ul>
+    <p>Where reasonably possible, we will provide notice of significant account restrictions.</p>
+    <p>Account termination does not automatically guarantee immediate deletion of all associated data. Data handling remains subject to the Privacy Policy and applicable law.</p>
+
+    <h2>12. Disclaimer of Warranties</h2>
+    <p>To the maximum extent permitted by applicable law, Kepler is provided on an "as is" and "as available" basis.</p>
+    <p>We do not make guarantees regarding:</p>
+    <ul>
+      <li>The accuracy or reliability of AI-generated responses.</li>
+      <li>The availability of individual AI models.</li>
+      <li>Compatibility with every device or browser.</li>
+      <li>Uninterrupted or error-free operation.</li>
+      <li>The suitability of generated content for a particular purpose.</li>
+    </ul>
+    <p>Nothing in these Terms excludes warranties or rights that cannot legally be excluded.</p>
+
+    <h2>13. Limitation of Liability</h2>
+    <p>To the maximum extent permitted by applicable law, the Service operator shall not be liable for indirect, incidental, special, or consequential losses arising from the use of or inability to use Kepler.</p>
+    <p>This includes losses arising from reliance on AI-generated content, third-party service interruptions, or loss of data.</p>
+    <p>Nothing in these Terms excludes or limits liability where such exclusion or limitation is prohibited by applicable law, including liability for fraud, wilful misconduct, or other non-excludable liability.</p>
+
+    <h2>14. Indemnification</h2>
+    <p>To the extent permitted by applicable law, you agree to be responsible for claims arising directly from your unlawful use of Kepler, your infringement of third-party rights, or your material violation of these Terms.</p>
+    <p>Nothing in this section requires you to indemnify us for losses caused by our own unlawful conduct or non-excludable legal responsibilities.</p>
+
+    <h2>15. Changes to These Terms</h2>
+    <p>We may revise these Terms as Kepler evolves.</p>
+    <p>Updated Terms will be published on this page with a revised effective date.</p>
+    <p>Continued use of Kepler after updated Terms take effect constitutes acceptance where such acceptance is legally valid. Where required, we will obtain express consent.</p>
+
+    <h2>16. Governing Law and Jurisdiction</h2>
+    <p>These Terms shall be governed by the laws of India, subject to applicable mandatory legal protections.</p>
+    <p>Any disputes shall be handled by courts of competent jurisdiction in [Specify City and State], India, subject to applicable law.</p>
+
+    <h2>17. Contact Information</h2>
+    <p>For questions, concerns, or requests regarding these Terms, contact:</p>
+    <ul>
+      <li><strong>Service:</strong> Kepler</li>
+      <li><strong>Operator:</strong> [Your legal name or organization]</li>
+      <li><strong>Email:</strong> [Your official contact email]</li>
+      <li><strong>Website:</strong> [Your Kepler website URL]</li>
+    </ul>
+
+    <p class="note">Thank you for being part of Kepler.</p>
+  </div>
+
+  <footer class="lfoot">
+    <div class="foot-in">
+      <span>© MANEX Labs 2026. All Rights Reserved.</span>
+      <nav class="foot-links" aria-label="Legal">
+        <a href="#privacy">Privacy Policy</a>
+        <a href="#terms" aria-current="page">Terms of Use</a>
+      </nav>
+    </div>
+  </footer>
+</div>
+
+<!-- ============ PRIVACY POLICY ============ -->
+<div class="lp" id="privacy" hidden>
+  <header class="ltop">
+    <div class="ltop-in">
+      <a class="lbrand" href="#top"><img src="kepler_logo.png" alt="Kepler logo" width="24" height="24">Kepler</a>
+      <a class="lback" href="#top">Back to Kepler</a>
+    </div>
+  </header>
+
+  <div class="lmain">
+    <div class="doc-head">
+      <h1>Privacy Policy</h1>
+      <div class="meta"><span>Effective Date: December 28, 2026</span><span>Last Updated: December 28, 2026</span></div>
+    </div>
+
+    <p>At Kepler, we believe that privacy should be an important part of the technology we build.</p>
+    <p>This Privacy Policy explains how Kepler ("we", "our", or "us") collects, uses, stores, processes, and protects information when you use our website, applications, and services (collectively, the "Service").</p>
+    <p>By using Kepler, you acknowledge that you have read this Privacy Policy.</p>
+
+    <h2>1. Information We Collect</h2>
+    <p>Depending on how you use Kepler, we may collect the following categories of information:</p>
+
+    <h3>1.1 Account Information</h3>
+    <p>Information associated with your account, which may include:</p>
+    <ul>
+      <li>Name or display name.</li>
+      <li>Email address.</li>
+      <li>Account identifiers.</li>
+      <li>Authentication-related information.</li>
+      <li>Account preferences and settings.</li>
+    </ul>
+
+    <h3>1.2 User Content</h3>
+    <p>Information you voluntarily provide through Kepler, including:</p>
+    <ul>
+      <li>Prompts and messages submitted to AI models.</li>
+      <li>Conversation history, where conversation-saving functionality is enabled.</li>
+      <li>Files, documents, images, and other materials uploaded to Kepler.</li>
+      <li>Content generated through your interactions with the Service.</li>
+      <li>Other information you choose to submit.</li>
+    </ul>
+
+    <h3>1.3 Technical Information</h3>
+    <p>We may collect limited technical information necessary to operate and maintain Kepler, including:</p>
+    <ul>
+      <li>Browser and device information.</li>
+      <li>IP address and connection information, where available.</li>
+      <li>Application activity and diagnostic information.</li>
+      <li>Error reports and technical logs.</li>
+    </ul>
+    <p>The exact information collected depends on the features you use and the technical configuration of the Service.</p>
+
+    <h2>2. How We Use Your Information</h2>
+    <p>We use collected information for legitimate operational purposes, including:</p>
+    <ul>
+      <li>Providing and maintaining Kepler's functionality.</li>
+      <li>Generating AI responses to user requests.</li>
+      <li>Maintaining user accounts and authentication.</li>
+      <li>Saving and retrieving conversation history and preferences.</li>
+      <li>Processing uploaded files and documents.</li>
+      <li>Troubleshooting technical issues.</li>
+      <li>Detecting abuse, fraudulent activity, and security threats.</li>
+      <li>Improving the reliability and performance of Kepler.</li>
+      <li>Responding to user inquiries and support requests.</li>
+      <li>Complying with applicable legal obligations.</li>
+    </ul>
+    <p>We do not intentionally collect information that is unnecessary for the operation of the Service.</p>
+
+    <h2>3. AI Processing and Third-Party Providers</h2>
+    <p>Kepler integrates with third-party artificial intelligence services to provide its AI-powered functionality.</p>
+    <p>Depending on the selected model and feature, your prompts, messages, and relevant uploaded content may be transmitted to external AI providers, including services accessed through OpenRouter and other integrated providers.</p>
+    <p>These providers process information according to their own privacy policies, terms, and applicable agreements.</p>
+    <p>Important considerations:</p>
+    <ul>
+      <li>Kepler does not independently control the privacy practices of external AI providers.</li>
+      <li>Information sent to an AI provider may be subject to that provider's data retention and processing policies.</li>
+      <li>We cannot guarantee that every provider offers identical privacy or data-retention protections.</li>
+      <li>Users should avoid submitting passwords, financial credentials, highly sensitive personal information, or confidential material unless they understand the relevant provider's policies.</li>
+    </ul>
+    <p>Kepler does not promise that submitted content is never retained or used by third-party AI providers. Such practices depend on the provider and applicable configuration.</p>
+
+    <h2>4. Data Storage and Infrastructure</h2>
+    <p>Kepler uses third-party cloud infrastructure to operate its services.</p>
+    <p>Our infrastructure may include:</p>
+    <ul>
+      <li><strong>Vercel:</strong> Application hosting, deployment, and backend execution.</li>
+      <li><strong>Neon PostgreSQL:</strong> Database infrastructure used to store application and account-related information.</li>
+    </ul>
+    <p>Information stored in our database may include account records, conversation history, user preferences, and other application data, depending on the features you use.</p>
+    <p>Our developers do not routinely inspect individual users' stored database records as part of normal operations.</p>
+    <p>However, authorized access may be necessary for:</p>
+    <ul>
+      <li>Technical maintenance and troubleshooting.</li>
+      <li>Security investigations.</li>
+      <li>Resolving user-reported problems.</li>
+      <li>Preventing abuse.</li>
+      <li>Meeting legal obligations.</li>
+    </ul>
+    <p>Third-party infrastructure providers may also process technical information as necessary to provide their services.</p>
+
+    <h2>5. Uploaded Files and Documents</h2>
+    <p>Kepler may allow users to upload files for analysis, processing, or AI-assisted operations.</p>
+    <p>Uploaded content may be temporarily or persistently processed depending on the feature and its implementation.</p>
+    <p>When files are used with external AI providers, relevant content may be transmitted to those providers to fulfil the requested operation.</p>
+    <p>Users are responsible for ensuring that they have the necessary rights and permissions to upload and process their materials.</p>
+    <p>Do not upload sensitive or confidential information unless you are comfortable with the applicable processing arrangements.</p>
+
+    <h2>6. Data Sharing</h2>
+    <p>We do not make users' personal information publicly available as a standard feature of Kepler.</p>
+    <p>Information may be shared with the following categories of recipients when necessary:</p>
+    <ul>
+      <li><strong>Infrastructure Providers:</strong> Hosting, database, storage, and operational service providers, including Vercel and Neon.</li>
+      <li><strong>AI Providers:</strong> External AI services required to generate responses or process submitted content.</li>
+      <li><strong>Security and Technical Services:</strong> Services used to protect, maintain, and troubleshoot the application.</li>
+      <li><strong>Legal Authorities:</strong> Where disclosure is required by applicable law, a valid legal request, or necessary to protect legal rights.</li>
+    </ul>
+    <p>We do not authorize third parties to use information received through Kepler for purposes unrelated to providing their contracted services, except where otherwise permitted by law or your instructions.</p>
+
+    <h2>7. Data Retention</h2>
+    <p>We retain information only for as long as reasonably necessary for the purposes described in this Policy, subject to applicable legal requirements.</p>
+    <p>Retention periods may vary depending on:</p>
+    <ul>
+      <li>The type of information.</li>
+      <li>Whether the information is associated with an active account.</li>
+      <li>The features used by the user.</li>
+      <li>Security and operational requirements.</li>
+      <li>Applicable legal obligations.</li>
+    </ul>
+    <p>Deleting information from the primary database may not immediately remove every copy from backups, logs, or third-party systems.</p>
+    <p>Where applicable, such information will be handled according to relevant retention policies.</p>
+
+    <h2>8. Your Privacy Rights</h2>
+    <p>Depending on applicable law, you may have rights concerning your personal information, including:</p>
+    <ul>
+      <li>Requesting access to personal information associated with you.</li>
+      <li>Requesting correction of inaccurate information.</li>
+      <li>Requesting deletion of personal information.</li>
+      <li>Withdrawing consent where processing is based on consent.</li>
+      <li>Raising concerns or submitting privacy-related complaints.</li>
+    </ul>
+    <p>To exercise applicable rights, contact us using the details provided in the Contact section.</p>
+    <p>We may need to verify your identity before processing certain requests.</p>
+    <p>Requests will be handled in accordance with applicable legal requirements.</p>
+
+    <h2>9. Data Security</h2>
+    <p>We take reasonable technical and organizational measures intended to protect information against unauthorized access, disclosure, alteration, and destruction.</p>
+    <p>These measures may include access restrictions, secure infrastructure configurations, and other appropriate safeguards.</p>
+    <p>However, no internet-based service or storage system can be guaranteed to be completely secure.</p>
+    <p>Users should also take reasonable precautions when managing their accounts and submitting information.</p>
+
+    <h2>10. Children's Privacy</h2>
+    <p>Kepler is not intended to knowingly collect personal information from children without the consent required by applicable law.</p>
+    <p>Where applicable, we will implement appropriate safeguards and parental-consent requirements before processing children's personal data.</p>
+    <p>If you believe that a child's personal information has been collected inappropriately, please contact us so that the matter can be reviewed.</p>
+
+    <h2>11. Third-Party Services and Links</h2>
+    <p>Kepler may contain integrations, links, or functionality provided by third-party services.</p>
+    <p>We are not responsible for the privacy practices, security, or content of external services.</p>
+    <p>Users should review the applicable privacy policies of third-party providers before using their services.</p>
+
+    <h2>12. Changes to This Policy</h2>
+    <p>We may update this Privacy Policy periodically to reflect changes in Kepler's functionality, infrastructure, legal requirements, or privacy practices.</p>
+    <p>Updated versions will be published on this page with a revised effective date.</p>
+    <p>Where legally required, we will provide additional notice or obtain consent before implementing relevant changes.</p>
+
+    <h2>13. Contact Us</h2>
+    <p>For questions, concerns, privacy requests, or complaints regarding this Privacy Policy, contact:</p>
+    <ul>
+      <li><strong>Service:</strong> Kepler</li>
+      <li><strong>Operator:</strong> [Your legal name or organization]</li>
+      <li><strong>Email:</strong> [Your official privacy contact email]</li>
+      <li><strong>Website:</strong> [Your Kepler website URL]</li>
+    </ul>
+    <p>We aim to address privacy-related inquiries within a reasonable period and in accordance with applicable law.</p>
+
+    <p class="note">Your privacy matters. Thank you for using Kepler.</p>
+  </div>
+
+  <footer class="lfoot">
+    <div class="foot-in">
+      <span>© MANEX Labs 2026. All Rights Reserved.</span>
+      <nav class="foot-links" aria-label="Legal">
+        <a href="#privacy" aria-current="page">Privacy Policy</a>
+        <a href="#terms">Terms of Use</a>
+      </nav>
+    </div>
+  </footer>
+</div>
+
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+
+  /* Nav background and reading progress */
+  const nav = $('#nav'), bar = $('#progress');
+  const onScroll = () => {
+    nav.classList.toggle('scrolled', scrollY > 16);
+    const max = document.documentElement.scrollHeight - innerHeight;
+    bar.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
+  };
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* Compact mobile menu: closes on link tap, outside tap, or Escape */
+  const burger = $('#burger'), mnav = $('#mnav');
+  const setMenu = open => { mnav.classList.toggle('open', open); burger.setAttribute('aria-expanded', open); };
+  burger.addEventListener('click', e => { e.stopPropagation(); setMenu(!mnav.classList.contains('open')); });
+  $$('#mnav a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  document.addEventListener('click', e => { if (!mnav.contains(e.target) && e.target !== burger) setMenu(false); });
+  addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+
+  /* Typing helper */
+  async function type(el, text, speed = 26) {
+    if (RM) { el.textContent = text; return; }
+    for (const ch of text) { el.textContent += ch; await wait(speed + Math.random() * 25); }
+  }
+
+  /* Hero chat: the question types, then the reply, then the code appears */
+  async function runDemo() {
+    await type($('#demoUser'), 'Refactor this so it handles an empty cart.');
+    const reply = $('#demoReply');
+    reply.classList.add('caret');
+    await type(reply, "Here's a version that returns early on an empty list, and the total stays at zero.", 18);
+    reply.classList.remove('caret');
+    $('#demoCode').classList.add('on');
+  }
+
+  /* Terminal: commands type in turn, output follows */
+  async function runTerm() {
+    for (const l of $$('#term .ln')) {
+      l.classList.add('on');
+      if (l.dataset.t) { await type($('span', l), l.dataset.t, 40); await wait(280); }
+      else await wait(360);
+    }
+  }
+
+  /* Patch checks tick in one after another */
+  async function runPatches() {
+    for (const p of $$('#patchPanel .patch')) { p.classList.add('on'); await wait(260); }
+  }
+
+  const io = new IntersectionObserver(entries => entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    const el = e.target;
+    el.classList.add('in');
+    if (el.id === 'term' && !el.dataset.ran) { el.dataset.ran = 1; runTerm(); }
+    if (el.id === 'patchPanel' && !el.dataset.ran) { el.dataset.ran = 1; runPatches(); }
+    if (el.id === 'wave') el.classList.add('run');
+    io.unobserve(el);
+  }), { threshold: .2 });
+  $$('.rv, #term, #patchPanel, #wave').forEach(el => io.observe(el));
+
+  if (RM) {
+    $('#demoUser').textContent = 'Refactor this so it handles an empty cart.';
+    $('#demoReply').textContent = "Here's a version that returns early on an empty list, and the total stays at zero.";
+    $('#demoCode').classList.add('on');
+    $$('#patchPanel .patch').forEach(p => p.classList.add('on'));
+    $$('#term .ln').forEach(l => { l.classList.add('on'); if (l.dataset.t) $('span', l).textContent = l.dataset.t; });
+  } else {
+    setTimeout(runDemo, 1300);
+  }
+})();
+
+/* One-file router: #terms and #privacy show the legal pages, anything else shows the landing page */
+(() => {
+  const landing = document.getElementById('landing');
+  const pages = { terms: 'Terms of Use', privacy: 'Privacy Policy' };
+  const base = 'Kepler by MANEX Labs';
+  function route() {
+    const h = decodeURIComponent(location.hash.slice(1));
+    const isLegal = Object.prototype.hasOwnProperty.call(pages, h);
+    landing.hidden = isLegal;
+    for (const id of Object.keys(pages)) document.getElementById(id).hidden = id !== h;
+    if (isLegal) {
+      document.title = `${pages[h]} | ${base}`;
+      window.scrollTo(0, 0);
+    } else {
+      document.title = `${base} | One Workspace. Many Intelligences.`;
+      const target = h && document.getElementById(h);
+      if (target) target.scrollIntoView();
+      else window.scrollTo(0, 0);
+    }
+  }
+  addEventListener('hashchange', route);
+  route();
+})();
+</script>
+</body>
+</html>
